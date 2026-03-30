@@ -1,0 +1,30 @@
+# Datasets
+data/real/
+data/fake/
+data/celebdf/
+data/celebvhq/
+data/dffd/
+data/ffpp_official/
+data/*.pkl
+archive/v1_final/data/
+
+# Virtual environments
+phantomlens_env/
+phantomlens_linux_env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Claude memory
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db

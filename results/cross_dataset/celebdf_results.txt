@@ -1,0 +1,18 @@
+PHANTOM LENS / PRISM — CROSS-DATASET EVALUATION
+=======================================================
+Model   : best_model_24dim_AUC8961.pt
+Dataset : Celeb-DF v2 (ZERO-SHOT — never trained on this)
+=======================================================
+
+Samples : 499 real | 500 fake
+
+AUC         : 0.4881
+Accuracy    : 0.5335
+F1 Score    : 0.6084
+Sensitivity : 0.7240
+Specificity : 0.3427
+FPR         : 0.6573
+
+In-dist AUC (FF++) : 0.8961
+Cross-dataset AUC  : 0.4881
+Gap                : +0.4080

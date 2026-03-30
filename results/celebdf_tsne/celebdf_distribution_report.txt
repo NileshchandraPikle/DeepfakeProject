@@ -1,0 +1,110 @@
+======================================================================
+PHANTOM LENS — CELEB-DF V2 DISTRIBUTION ANALYSIS REPORT
+======================================================================
+Author  : Miheer Satish Kulkarni | IIIT Nagpur | 2026
+Feature : 24-dim physics features (V2 pipeline)
+t-SNE   : perplexity=30, max_iter=1000
+
+──────────────────────────────────────────────────────────────────────
+SAMPLE COUNTS
+──────────────────────────────────────────────────────────────────────
+  Training Real  (FF++/CelebVHQ)  : 500 video-level samples
+  Training Fake  (FF++)            : 500 video-level samples
+  Celeb-DF v2 Real (unseen)        : 300 video-level samples
+  Celeb-DF v2 Fake (unseen)        : 300 video-level samples
+  Total                            : 1600
+  PCA variance explained           : 92.3%
+
+──────────────────────────────────────────────────────────────────────
+T-SNE CENTROID DISTANCES (cluster separation)
+──────────────────────────────────────────────────────────────────────
+  Train-Real  ↔ Train-Fake    : 28.84  (in-domain real vs fake)
+  Train-Real  ↔ CelebDF-Real  : 11.35  (domain shift — real videos)
+  Train-Fake  ↔ CelebDF-Fake  : 29.53  (domain shift — fake videos)
+  CelebDF-Real ↔ CelebDF-Fake : 14.02  (within CelebDF separation)
+  Train-Real  ↔ CelebDF-Fake  : 5.81  (cross-domain confusion zone)
+
+──────────────────────────────────────────────────────────────────────
+INTERPRETATION
+──────────────────────────────────────────────────────────────────────
+  ⚠ CelebDF-Fake is MORE distant from Train-Fake than Train-Real
+    is from Train-Fake. This explains the AUC collapse on cross-
+    dataset evaluation — the model learned FF++ fake signatures
+    that do not transfer to CelebDF-v2 fakes.
+
+──────────────────────────────────────────────────────────────────────
+TOP 5 FEATURES WITH LARGEST DOMAIN SHIFT (real videos)
+  i.e. features that look different between FF++ real and CelebDF real
+──────────────────────────────────────────────────────────────────────
+  1. P7_spatial_var         train_real=+522.5814  celebdf_real=+717.9401  shift=195.3587
+  2. P5_spec_std            train_real=+5.5210  celebdf_real=+7.0581  shift=1.5371
+  3. P1_res_std             train_real=+5.9720  celebdf_real=+7.3028  shift=1.3307
+  4. P2_prnu_energy         train_real=+3.3150  celebdf_real=+4.4024  shift=1.0874
+  5. P8_dir_consist         train_real=+23.8832  celebdf_real=+23.1197  shift=0.7635
+
+──────────────────────────────────────────────────────────────────────
+TOP 5 FEATURES WITH LARGEST DOMAIN SHIFT (fake videos)
+  i.e. features that look different between FF++ fake and CelebDF fake
+──────────────────────────────────────────────────────────────────────
+  1. P7_spatial_var         train_fake=+624.5123  celebdf_fake=+547.3361  shift=77.1762
+  2. P8_blur_mag            train_fake=+40.9031  celebdf_fake=+33.8152  shift=7.0879
+  3. P1_res_std             train_fake=+12.3607  celebdf_fake=+6.1666  shift=6.1941
+  4. P6_block_art           train_fake=+7.8666  celebdf_fake=+4.9207  shift=2.9460
+  5. P2_prnu_energy         train_fake=+5.9113  celebdf_fake=+3.6362  shift=2.2751
+
+──────────────────────────────────────────────────────────────────────
+TEMPORAL INCONSISTENCY (std across frames per video)
+  Higher std = more frame-to-frame fluctuation
+──────────────────────────────────────────────────────────────────────
+  Train-Real          : mean temporal std = 0.0000
+  Train-Fake          : mean temporal std = 0.0000
+  CelebDF-Real        : mean temporal std = 0.0645
+  CelebDF-Fake        : mean temporal std = 0.0625
+
+  Top 5 features with highest temporal std in CelebDF-Fake:
+  1. P1_res_std             cdf_fake_std=0.6460  train_fake_std=0.0000
+  2. P6_block_art           cdf_fake_std=0.2865  train_fake_std=0.0000
+  3. P2_prnu_energy         cdf_fake_std=0.1631  train_fake_std=0.0000
+  4. P1_vmr                 cdf_fake_std=0.1603  train_fake_std=0.0000
+  5. P2_face_periph         cdf_fake_std=0.0970  train_fake_std=0.0000
+
+──────────────────────────────────────────────────────────────────────
+PER-FEATURE MEAN SUMMARY (all 24 dimensions)
+──────────────────────────────────────────────────────────────────────
+  Feature                  Tr-Real   Tr-Fake   CD-Real   CD-Fake
+  ------------------------------------------------------------
+  P1_vmr                   +1.5865   +2.9623   +1.8743   +1.7757
+  P1_res_std               +5.9720  +12.3607   +7.3028   +6.1666
+  P1_hf_ratio              +0.1499   +0.2299   +0.1813   +0.1732
+  P2_prnu_energy           +3.3150   +5.9113   +4.4024   +3.6362
+  P2_face_periph           +1.1874   +1.1049   +1.1804   +1.2222
+  P3_rg_corr               +0.9494   +0.9412   +0.9487   +0.9339
+  P3_bg_corr               +0.9494   +0.9434   +0.9556   +0.9345
+  P4_face_bg_diff          +0.1071   +0.0970   +0.0938   +0.0937
+  P4_specular              +0.0144   +0.0375   +0.0488   +0.0335
+  P4_shadow                +0.3082   +0.4774   +0.3940   +0.3438
+  P5_spec_drift            +7.6696   +6.2366   +8.0091   +6.6386
+  P5_spec_std              +5.5210   +4.6573   +7.0581   +5.2044
+  P6_benford               +0.3055   +0.2236   +0.2716   +0.2960
+  P6_block_art             +5.0222   +7.8666   +5.6392   +4.9207
+  P6_dbl_compress          +1.9968   +2.0286   +2.0075   +1.8928
+  P7_residual             +10.9736   +9.4201  +10.5911   +8.0054
+  P7_spatial_var         +522.5814 +624.5123 +717.9401 +547.3361
+  P8_blur_mag             +41.8337  +40.9031  +41.7103  +33.8152
+  P8_dir_consist          +23.8832  +23.4534  +23.1197  +25.0770
+  P9_flow_mag              +1.3840   +0.8144   +1.0905   +0.9199
+  P9_boundary              +0.0000   +0.0000   +0.0000   +0.0000
+  P10_rg_shift             +0.0000   +0.0020   +0.0000   +0.0000
+  P10_bg_shift             +0.0000   +0.0020   +0.0000   +0.0000
+  P10_edge_center          +0.8763   +0.9592   +0.8965   +0.8873
+
+──────────────────────────────────────────────────────────────────────
+OUTPUT FILES
+──────────────────────────────────────────────────────────────────────
+  results/celebdf_tsne/tsne_celebdf_4class.png    — 4-group t-SNE
+  results/celebdf_tsne/tsne_domain_gap.png         — training vs celebdf
+  results/celebdf_tsne/feature_distribution_boxplot.png
+  results/celebdf_tsne/feature_mean_heatmap.png
+  results/celebdf_tsne/temporal_std_heatmap.png
+  results/celebdf_tsne/celebdf_distribution_report.txt
+======================================================================

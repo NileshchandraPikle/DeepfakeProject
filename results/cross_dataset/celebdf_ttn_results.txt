@@ -1,0 +1,7 @@
+PHANTOM LENS — TTN COMPARISON RESULTS
+==================================================
+In-dist FF++ AUC  : 0.8961
+Method A AUC      : 0.4923
+Method B AUC      : 0.5210
+Method C AUC      : 0.5073
+Best improvement  : +0.0287

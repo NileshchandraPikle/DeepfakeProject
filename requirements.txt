@@ -1,0 +1,70 @@
+# ─────────────────────────────────────────────────────────────
+# PhantomLens — Deepfake Detection Pipeline
+# Audited against actual codebase: github.com/miheer-smk/phantom-lens
+# DGX Spark · phantomlens_env · Python 3.10+
+# ─────────────────────────────────────────────────────────────
+
+# ══════════════════════════════════════════════════════════════
+# TIER 1 — CONFIRMED USED IN CURRENT V2 CODEBASE
+# Every package here is directly imported in at least one file
+# ══════════════════════════════════════════════════════════════
+
+# Core deep learning
+torch>=2.1.0
+torchvision>=0.16.0           # needed for transforms in BiLSTM upgrade
+
+# Numerical computing
+numpy>=1.24.0
+scipy>=1.11.0                 # scipy.fftpack — used in pillar6 DCT
+
+# Machine learning & evaluation
+scikit-learn>=1.3.0           # StandardScaler, roc_auc_score, TSNE, PCA, metrics
+
+# Computer vision & video
+opencv-python>=4.8.0          # cv2 — used everywhere
+imageio>=2.31.0               # video reader in precompute_features_v2.py
+imageio-ffmpeg>=0.4.9         # ffmpeg backend for imageio (format='ffmpeg')
+
+# Visualisation
+matplotlib>=3.7.0             # training curves, ROC, t-SNE plots
+seaborn>=0.12.0               # used in analyze_eda.py
+tqdm>=4.66.0                  # progress bars during feature extraction
+
+# ══════════════════════════════════════════════════════════════
+# TIER 2 — REQUIRED FOR PLANNED UPGRADES
+# BiLSTM + SBI Augmentation + DANN + Temporal Delta features
+# ══════════════════════════════════════════════════════════════
+
+# SBI Augmentation (frame-level face blending)
+kornia>=0.7.0                 # differentiable image transforms for SBI
+
+# Face detection (needed for SBI face region extraction)
+facenet-pytorch>=2.5.3        # MTCNN face detector
+
+# Pandas (for results tables and logging)
+pandas>=2.0.0
+
+# Experiment tracking
+tensorboard>=2.14.0           # loss/AUC curves during BiLSTM training
+
+# ══════════════════════════════════════════════════════════════
+# TIER 3 — RECOMMENDED FOR DGX / RESEARCH WORKFLOW
+# Not required to run pipeline but useful on DGX Spark
+# ══════════════════════════════════════════════════════════════
+
+# GPU-accelerated t-SNE via RAPIDS (DGX Spark)
+# Install separately: conda install -c rapidsai -c nvidia cuml
+# cuml-cu12>=23.10.0
+
+# Weights & Biases (optional experiment tracking)
+# wandb>=0.16.0
+
+# Jupyter for EDA (optional)
+# jupyterlab>=4.0.0
+
+# ══════════════════════════════════════════════════════════════
+# SYSTEM DEPENDENCIES — install via apt before pip install
+# ══════════════════════════════════════════════════════════════
+# sudo apt-get install -y ffmpeg
+# sudo apt-get install -y libgl1-mesa-glx
+# sudo apt-get install -y cmake

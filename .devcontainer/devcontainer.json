@@ -1,0 +1,13 @@
+{
+  "name": "PhantomLens",
+  "image": "my-pytorch-env",
+  "workspaceFolder": "/workspace",
+  "runArgs": ["--gpus", "all"],
+  "mounts": [
+    "source=/home/iiitn/Miheer_Project,target=/workspace,type=bind"
+  ],
+  "remoteEnv": {
+    "ANTHROPIC_API_KEY": "${localEnv:ANTHROPIC_API_KEY}"
+  },
+  "features": {}
+}
